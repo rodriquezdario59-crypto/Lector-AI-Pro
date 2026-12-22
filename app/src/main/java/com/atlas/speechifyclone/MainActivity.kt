@@ -180,6 +180,7 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     private fun LectorApp(activity: MainActivity) {
         val context = LocalContext.current
@@ -430,7 +431,7 @@ class MainActivity : ComponentActivity() {
                     confirmButton = {
                         Button(onClick = {
                             val parsed = runCatching { Uri.parse(webUrl.trim()) }.getOrNull()
-                            if (parsed?.scheme !in listOf("http", "https") || parsed.host.isNullOrBlank()) {
+                            if (parsed == null || parsed.scheme !in listOf("http", "https") || parsed.host.isNullOrBlank()) {
                                 notice = "Introduce una URL http o https válida."
                                 return@Button
                             }
